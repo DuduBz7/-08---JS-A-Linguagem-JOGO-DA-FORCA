@@ -1,17 +1,11 @@
 const readline = require("readline-sync");
 
-// =======================
-// 🎮 BANCO DE PALAVRAS
-// =======================
 const categorias = {
   tecnologia: ["javascript", "python", "computador"],
   animais: ["elefante", "cachorro", "girafa"],
   frutas: ["banana", "maca", "abacaxi"],
 };
 
-// =======================
-// 🎮 ESTADO DO JOGO
-// =======================
 let jogador = "";
 let palavra = "";
 let palavraOculta = [];
@@ -19,9 +13,6 @@ let letrasUsadas = [];
 let erros = 0;
 const maxErros = 6;
 
-// =======================
-// 🎯 ESCOLHER PALAVRA
-// =======================
 function escolherPalavra() {
   const nomesCategorias = Object.keys(categorias);
 
@@ -36,9 +27,6 @@ function escolherPalavra() {
   console.log(`\n📚 Categoria escolhida: ${categoria.toUpperCase()}`);
 }
 
-// =======================
-// 🔧 INICIAR JOGO
-// =======================
 function iniciarJogo() {
   jogador = readline.question("Digite seu nome: ");
 
@@ -52,9 +40,6 @@ function iniciarJogo() {
   jogar();
 }
 
-// =======================
-// 📊 MOSTRAR ESTADO
-// =======================
 function mostrarEstado() {
   console.log("\n======================");
   console.log("Palavra:", palavraOculta.join(" "));
@@ -63,9 +48,6 @@ function mostrarEstado() {
   console.log("======================");
 }
 
-// =======================
-// 🎯 PROCESSAR LETRA
-// =======================
 function processarLetra(letra) {
   letra = letra.toLowerCase();
 
@@ -88,9 +70,6 @@ function processarLetra(letra) {
   }
 }
 
-// =======================
-// 🧠 VERIFICAR FIM DE JOGO
-// =======================
 function verificarFim() {
   if (!palavraOculta.includes("_")) {
     console.log(`\n🎉 Parabéns ${jogador}, você venceu!`);
@@ -107,9 +86,6 @@ function verificarFim() {
   return false;
 }
 
-// =======================
-// 🔁 LOOP DO JOGO
-// =======================
 function jogar() {
   mostrarEstado();
 
@@ -125,9 +101,6 @@ function jogar() {
   jogar();
 }
 
-// =======================
-// 🔄 JOGAR NOVAMENTE
-// =======================
 function jogarNovamente() {
   const resposta = readline.question("\nDeseja jogar novamente? (s/n): ");
 
@@ -139,7 +112,4 @@ function jogarNovamente() {
   }
 }
 
-// =======================
-// ▶️ START DO JOGO
-// =======================
 iniciarJogo();
